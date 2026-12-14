@@ -1,100 +1,119 @@
 [
   {
-    "id": "kafe-ali",
-    "name": "Kafe Mahallah Ali",
-    "location": "Mahallah Ali, Block C",
-    "openHours": "7:00 am - 10:00 pm",
+    "id": "2410465-kafe-shafiq",
+    "name": "Kafe Shafiq",
+    "location": "IIUM Gombak",
+    "openHours": "08:00 - 22:00",
     "isOpen": true,
     "menu": [
       {
-        "id": "ali-1",
-        "name": "Nasi Lemak Ayam",
-        "description": "Coconut rice, fried chicken, sambal, egg and peanuts",
-        "price": 7.5,
-        "category": "Rice",
-        "available": true
+        "id": "2410465-m1",
+        "name": "Iced Spanish Latte",
+        "description": "Espresso with fresh milk and a touch of condensed milk, served over ice.",
+        "price": 9.0,
+        "category": "Coffee",
+        "available": true,
+        "popular": true,
+        "dailySpecial": true
       },
       {
-        "id": "ali-2",
-        "name": "Mee Goreng Mamak",
-        "description": "Stir-fried yellow noodles with tofu and egg",
-        "price": 6,
-        "category": "Noodles",
-        "available": true
+        "id": "2410465-m2",
+        "name": "Caramel Macchiato",
+        "description": "Espresso layered with steamed milk and sweet caramel sauce.",
+        "price": 9.5,
+        "category": "Coffee",
+        "available": true,
+        "popular": true
       },
       {
-        "id": "ali-3",
-        "name": "Teh Tarik",
-        "description": "Pulled milk tea, hot or iced",
-        "price": 2.5,
-        "category": "Drinks",
-        "available": false
-      }
-    ]
-  },
-  {
-    "id": "kafe-aminah",
-    "name": "Kafe Mahallah Aminah",
-    "location": "Mahallah Aminah, Ground Floor",
-    "openHours": "8:00 am - 9:00 pm",
-    "isOpen": true,
-    "menu": [
-      {
-        "id": "ami-1",
-        "name": "Nasi Ayam Penyet",
-        "description": "Smashed fried chicken with sambal and rice",
-        "price": 9,
-        "category": "Rice",
-        "available": true
+        "id": "2410465-m3",
+        "name": "Cafe Latte",
+        "description": "Smooth espresso blended with creamy steamed milk.",
+        "price": 8.0,
+        "category": "Coffee",
+        "available": true,
+        "popular": true
       },
       {
-        "id": "ami-2",
-        "name": "Laksa Johor",
-        "description": "Spaghetti in spicy fish gravy with herbs",
-        "price": 8,
-        "category": "Noodles",
-        "available": true
+        "id": "2410465-m4",
+        "name": "Matcha Latte",
+        "description": "Japanese matcha blended with fresh milk.",
+        "price": 9.0,
+        "category": "Coffee",
+        "available": true,
+        "popular": false
       },
       {
-        "id": "ami-3",
-        "name": "Air Bandung",
-        "description": "Rose syrup with milk",
-        "price": 3,
-        "category": "Drinks",
-        "available": true
-      }
-    ]
-  },
-  {
-    "id": "kafe-faruq",
-    "name": "Kafe Mahallah Faruq",
-    "location": "Mahallah Faruq, Block B",
-    "openHours": "6:00 pm - 1:00 am",
-    "isOpen": false,
-    "menu": [
-      {
-        "id": "far-1",
-        "name": "Roti Canai",
-        "description": "Flaky flatbread with dhal",
-        "price": 1.5,
-        "category": "Bread",
-        "available": true
+        "id": "2410465-m5",
+        "name": "Chocolate Mocha",
+        "description": "A rich combination of espresso, chocolate and steamed milk.",
+        "price": 9.5,
+        "category": "Coffee",
+        "available": true,
+        "popular": false
       },
       {
-        "id": "far-2",
-        "name": "Maggi Goreng",
-        "description": "Fried instant noodles with egg and vegetables",
-        "price": 5.5,
-        "category": "Noodles",
-        "available": true
+        "id": "2410465-m6",
+        "name": "Butter Croissant",
+        "description": "Flaky and buttery French pastry baked until golden.",
+        "price": 6.0,
+        "category": "Pastries",
+        "available": true,
+        "popular": true
       },
       {
-        "id": "far-3",
-        "name": "Milo Ais",
-        "description": "Iced chocolate malt drink",
-        "price": 3.5,
-        "category": "Drinks",
-        "available": true
+        "id": "2410465-m7",
+        "name": "Chocolate Danish",
+        "description": "Buttery pastry filled with rich chocolate.",
+        "price": 7.0,
+        "category": "Pastries",
+        "available": true,
+        "popular": true
+      },
+      {
+        "id": "2410465-m8",
+        "name": "Blueberry Muffin",
+        "description": "Soft muffin filled with juicy blueberries.",
+        "price": 6.5,
+        "category": "Pastries",
+        "available": true,
+        "popular": false
+      },
+      {
+        "id": "2410465-m9",
+        "name": "Classic Burnt Cheesecake",
+        "description": "Creamy cheesecake with a caramelised golden top.",
+        "price": 9.0,
+        "category": "Pastries",
+        "available": true,
+        "popular": true
+      },
+      {
+        "id": "2410465-m10",
+        "name": "Classic Chicken Chop",
+        "description": "Grilled chicken served with black pepper sauce, fries and vegetables.",
+        "price": 16.9,
+        "category": "Western",
+        "available": true,
+        "popular": true
+      },
+      {
+        "id": "2410465-m11",
+        "name": "Creamy Mushroom Pasta",
+        "description": "Pasta tossed in creamy mushroom sauce with sliced mushrooms.",
+        "price": 14.9,
+        "category": "Western",
+        "available": true,
+        "popular": true
+      },
+      {
+        "id": "2410465-m12",
+        "name": "Grilled Chicken Sandwich",
+        "description": "Grilled chicken with fresh lettuce, tomatoes and creamy dressing.",
+        "price": 12.9,
+        "category": "Western",
+        "available": true,
+        "popular": false
       }
     ]
   }
