@@ -97,5 +97,78 @@
         "available": true
       }
     ]
+  },
+  {
+    "id": "2411337-haziq-sedap",
+    "name": "Haziq Sedap",
+    "location": "SS15, Shah Alam",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2411337-sedap-1",
+        "name": "Nasi Goreng Special",
+        "description": "Fried rice with chicken, fried egg, and anchovies",
+        "price": 8.5,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2411337-sedap-2",
+        "name": "Nasi Lemak Ayam Berempah",
+        "description": "Fragrant coconut rice with spiced fried chicken and sambal",
+        "price": 9.0,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2411337-sedap-3",
+        "name": "Nasi Ayam Hainan",
+        "description": "Steamed chicken with seasoned rice and soup",
+        "price": 8.0,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2411337-sedap-4",
+        "name": "Mee Goreng Mamak",
+        "description": "Yellow noodles fried with tofu, potatoes, and spices",
+        "price": 7.0,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2411337-sedap-5",
+        "name": "Kuey Teow Goreng",
+        "description": "Flat rice noodles stir-fried with chives and beansprouts",
+        "price": 7.0,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2411337-sedap-6",
+        "name": "Maggi Goreng Ayam",
+        "description": "Instant noodles stir-fried with egg and crispy chicken",
+        "price": 7.5,
+        "category": "Noodles",
+        "available": false
+      },
+      {
+        "id": "2411337-sedap-7",
+        "name": "Teh Tarik",
+        "description": "Traditional pulled milk tea",
+        "price": 2.5,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2411337-sedap-8",
+        "name": "Sirap Limau",
+        "description": "Rose syrup with fresh lime juice",
+        "price": 2.8,
+        "category": "Drinks",
+        "available": true
+      }
+    ]
   }
 ]
