@@ -12,7 +12,7 @@ Pending Firebase Hosting deployment.
 |---|---|---|---|---|---|
 | 2410465 | Setup Lead | Kafe Shafiq | Daily Special with Countdown | feature-daily-special | src/components |
 | 2411337 | Member | Haziq Sedap | Order notes per item | shop-2411337 | src/features/order-notes |
-| MEMBER_3_MATRIC | Member | TBD | TBD | feature-TBD | src/features/TBD |
+| 2418793 | Member | ZUL.CO Signature | To be decided | shop-2418793 | To be decided |
 | MEMBER_4_MATRIC | Member | TBD | TBD | feature-TBD | src/features/TBD |
 | MEMBER_5_MATRIC | Member | TBD | TBD | feature-TBD | src/features/TBD |
 

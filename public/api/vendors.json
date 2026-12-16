@@ -270,5 +270,38 @@
         "popular": true
       }
     ]
+  },
+  {
+    "id": "2418793-Faizul-Cafe",
+    "name": "ZUL.CO Signature",
+    "location": "Mahallah Siddiq, Block A",
+    "openHours": "8:00 am - 11:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2418793-m1",
+        "name": "Nasi Dagang",
+        "description": "Rice served with rich fish curry.",
+        "price": 6.0,
+        "category": "Meals",
+        "available": true
+      },
+      {
+        "id": "2418793-d1",
+        "name": "Matcha Strawberry",
+        "description": "Matcha blended with sweet strawberry.",
+        "price": 7.0,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2418793-s1",
+        "name": "Dubai Chewy Cookies",
+        "description": "Rich chocolate cookies, chewy centre.",
+        "price": 7.0,
+        "category": "Snacks",
+        "available": true
+      }
+    ]
   }
 ]
