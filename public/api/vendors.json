@@ -189,5 +189,86 @@
         "available": true
       }
     ]
+  },
+  {
+    "id": "2416723-Cafe",
+    "name": "Fateh Cafe",
+    "location": "Mahallah Faruq, IIUM Gombak",
+    "openHours": "7:00 am - 11:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2416723-1",
+        "name": "Teh Tarik",
+        "price": 2.5,
+        "category": "Drinks",
+        "description": "Traditional Malaysian tea",
+        "available": true,
+        "popular": true
+      },
+      {
+        "id": "2416723-2",
+        "name": "Nasi Lemak",
+        "price": 5.0,
+        "category": "Main Dishes",
+        "description": "Traditional Malaysian rice dish",
+        "available": true,
+        "popular": true
+      },
+      {
+        "id": "2416723-3",
+        "name": "Roti Canai",
+        "price": 1.2,
+        "category": "Main Dishes",
+        "description": "Traditional Malaysian flatbread",
+        "available": true,
+        "popular": true
+      },
+      {
+        "id": "2416723-4",
+        "name": "Shawarma",
+        "price": 7.5,
+        "category": "Main Dishes",
+        "description": "Arabic wrap with meat and vegetables",
+        "available": true,
+        "popular": true
+      },
+      {
+        "id": "2416723-5",
+        "name": "Nasi Ayam Gepuk",
+        "price": 8.0,
+        "category": "Main Dishes",
+        "description": "Traditional Indonesian rice dish",
+        "available": true,
+        "popular": true
+      },
+      {
+        "id": "2416723-6",
+        "name": "Nasi Kandar",
+        "price": 6.5,
+        "category": "Main Dishes",
+        "description": "Top tasty Malaysian rice dish",
+        "available": true,
+        "popular": false
+      },
+      {
+        "id": "2416723-7",
+        "name": "Mee Tarik",
+        "price": 7.0,
+        "category": "Noodles",
+        "description": "Famous Chinese noodle dish",
+        "available": true,
+        "popular": true
+      },
+      {
+        "id": "2416723-8",
+        "name": "Jus Mangga",
+        "price": 4.0,
+        "category": "Drinks",
+        "description": "Fresh mango juice",
+        "available": true,
+        "popular": true
+      }
+    ]
   }
 ]
