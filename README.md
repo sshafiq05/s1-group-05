@@ -8,24 +8,25 @@ Pending Firebase Hosting deployment.
 
 ## Members
 
-| Matric          | Role       | Shop        | Feature                      | Branch                | Folder           |
-| --------------- | ---------- | ----------- | ---------------------------- | --------------------- | ---------------- |
-| 2410465         | Setup Lead | Kafe Shafiq | Daily Special with Countdown | feature-daily-special | src/components   |
-| MEMBER_2_MATRIC | Member     | TBD         | TBD                          | feature-TBD           | src/features/TBD |
-| MEMBER_3_MATRIC | Member     | TBD         | TBD                          | feature-TBD           | src/features/TBD |
-| MEMBER_4_MATRIC | Member     | TBD         | TBD                          | feature-TBD           | src/features/TBD |
-| MEMBER_5_MATRIC | Member     | TBD         | TBD                          | feature-TBD           | src/features/TBD |
+| Matric | Role | Shop | Feature | Branch | Folder |
+|---|---|---|---|---|---|
+| 2410465 | Setup Lead | Kafe Shafiq | Daily Special with Countdown | feature-daily-special | src/components |
+| 2411337 | Member | Haziq Sedap | Order notes per item | shop-2411337 | src/features/order-notes |
+| MEMBER_3_MATRIC | Member | TBD | TBD | feature-TBD | src/features/TBD |
+| MEMBER_4_MATRIC | Member | TBD | TBD | feature-TBD | src/features/TBD |
+| MEMBER_5_MATRIC | Member | TBD | TBD | feature-TBD | src/features/TBD |
 
 ## Features
 
-| Feature                      | Problem it solves (who it helps)                                        | Screen / route        | Firestore data                    | Offline strategy              |
-| ---------------------------- | ----------------------------------------------------------------------- | --------------------- | --------------------------------- | ----------------------------- |
-| Daily Special with Countdown | Helps students discover highlighted food items and limited-time offers. | Homepage `/`          | Not implemented yet               | Not implemented yet           |
-| User Authentication          | Allows students to register and securely access their accounts.         | `/login`, `/register` | Firebase Authentication           | Not implemented yet           |
-| Vendor Listing               | Helps students discover available campus food vendors.                  | Homepage `/`          | Static JSON (`/api/vendors.json`) | Static JSON available locally |
-| Menu Browsing                | Allows students to explore food items, prices and availability.         | `/vendor/:id`         | Static JSON (`/api/vendors.json`) | Static JSON available locally |
-| Shopping Cart                | Allows students to select and manage food items before checkout.        | `/cart`               | Browser-side state                | Not implemented yet           |
-| My Orders                    | Allows students to view their placed orders and pickup details.         | `/orders`             | Browser-side state                | Not implemented yet           |
+| Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
+|---|---|---|---|---|
+| Daily Special with Countdown | Helps students discover highlighted food items and limited-time offers. | Homepage `/` | Not implemented yet | Not implemented yet |
+| Order notes per item | Allows customers to add special instructions to individual food items. | To be confirmed | To be confirmed | To be confirmed |
+| User Authentication | Allows students to register and securely access their accounts. | `/login`, `/register` | Firebase Authentication | Not implemented yet |
+| Vendor Listing | Helps students discover available campus food vendors. | Homepage `/` | Static JSON (`/api/vendors.json`) | Static JSON available locally |
+| Menu Browsing | Allows students to explore food items, prices and availability. | `/vendor/:id` | Static JSON (`/api/vendors.json`) | Static JSON available locally |
+| Shopping Cart | Allows students to select and manage food items before checkout. | `/cart` | Browser-side state | Not implemented yet |
+| My Orders | Allows students to view their placed orders and pickup details. | `/orders` | Browser-side state | Not implemented yet |
 
 ## Run it
 
@@ -37,11 +38,11 @@ Pending Firebase Hosting deployment.
 
 ## Test accounts
 
-| Role    | Email |
-| ------- | ----- |
-| Admin   | TBD   |
-| Vendor  | TBD   |
-| Student | TBD   |
+| Role | Email |
+|---|---|
+| Admin | TBD |
+| Vendor | TBD |
+| Student | TBD |
 
 Passwords will be shared privately.
 
