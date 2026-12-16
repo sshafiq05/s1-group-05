@@ -13,7 +13,7 @@ Pending Firebase Hosting deployment.
 | 2410465 | Setup Lead | Kafe Shafiq | Daily Special with Countdown | feature-daily-special | src/components |
 | 2411337 | Member | Haziq Sedap | Order notes per item | shop-2411337 | src/features/order-notes |
 | 2418793 | Member | ZUL.CO Signature | To be decided | shop-2418793 | To be decided |
-| MEMBER_4_MATRIC | Member | TBD | TBD | feature-TBD | src/features/TBD |
+| 2411391 | Member | Kafe Mahallah Uthman | Firestore category filtering | shop-2411391 | src/features/category-filter/ |
 | MEMBER_5_MATRIC | Member | TBD | TBD | feature-TBD | src/features/TBD |
 
 ## Features
@@ -22,6 +22,7 @@ Pending Firebase Hosting deployment.
 |---|---|---|---|---|
 | Daily Special with Countdown | Helps students discover highlighted food items and limited-time offers. | Homepage `/` | Not implemented yet | Not implemented yet |
 | Order notes per item | Allows customers to add special instructions to individual food items. | To be confirmed | To be confirmed | To be confirmed |
+| Firestore category filtering | Helps students filter food items by category using Firestore data. | To be confirmed | Firestore | To be confirmed |
 | User Authentication | Allows students to register and securely access their accounts. | `/login`, `/register` | Firebase Authentication | Not implemented yet |
 | Vendor Listing | Helps students discover available campus food vendors. | Homepage `/` | Static JSON (`/api/vendors.json`) | Static JSON available locally |
 | Menu Browsing | Allows students to explore food items, prices and availability. | `/vendor/:id` | Static JSON (`/api/vendors.json`) | Static JSON available locally |
