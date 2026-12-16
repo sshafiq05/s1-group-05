@@ -1,32 +1,61 @@
-# CampusEats: Week 5 starter (BICS 3301)
+# s1-group-05 · Section 1 · Group 05
 
-The end-of-Week-5 CampusEats app: everything from Weeks 1–4 (custom hooks, cart context,
-routing) plus Firebase Authentication (register, log in with email or Google, log out,
-protected cart and orders pages). Use it if your own app is not ready for Week 6
-(Route B in "W05_Choose_Your_Route_v2" on iTa'LeeM).
+CampusEats for IIUM: one app, every member's shop.
 
-## How to use it
+## Live
 
-Follow Step 3 of the "Choose your route" guide. In short:
-
-1. Keep your own repo. Tag `react-done` (M1) and push it first.
-2. Replace your app files with these. Keep your own `.git`, `README.md`, `AI_USAGE.md`,
-   `REFLECTION.md` and `.env.local`.
-3. Put your own shop back into `public/api/vendors.json` and bring your personal feature across.
-4. No `.env.local` yet? Copy `.env.example` to `.env.local` and paste the six values from
-   your own Firebase project (pre-work Part 4). Turn on Email/Password and Google sign-in.
-5. `npm install`, then `npm run dev`. Register an account, log in, log out.
-6. Add "Base: switched to the Week 5 starter on <date>" to your README and commit
-   `Switch to Week 5 starter`.
-
-## Marks
-
-- M1 and Weeks 1–4: your own work at your own tags. Unchanged.
-- Firebase marks count from Week 6, for everyone. The starter itself earns and loses no marks.
-- Students who did Lab 5 themselves (their own `week-5` tag with working login) get a bonus mark.
+Pending Firebase Hosting deployment.
 
 ## Members
 
-| Matric  | Role   | Shop                 | Feature                      | Branch       | Folder                        |
-| ------- | ------ | -------------------- | ---------------------------- | ------------ | ----------------------------- |
+| Matric | Role | Shop | Feature | Branch | Folder |
+|---|---|---|---|---|---|
+| 2410465 | Setup Lead | Kafe Shafiq | Daily Special with Countdown | feature-daily-special | src/components |
+| 2411337 | Member | Haziq Sedap | Order notes per item | shop-2411337 | src/features/order-notes |
+| 2418793 | Member | ZUL.CO Signature | To be decided | shop-2418793 | To be decided |
 | 2411391 | Member | Kafe Mahallah Uthman | Firestore category filtering | shop-2411391 | src/features/category-filter/ |
+| MEMBER_5_MATRIC | Member | TBD | TBD | feature-TBD | src/features/TBD |
+
+## Features
+
+| Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
+|---|---|---|---|---|
+| Daily Special with Countdown | Helps students discover highlighted food items and limited-time offers. | Homepage `/` | Not implemented yet | Not implemented yet |
+| Order notes per item | Allows customers to add special instructions to individual food items. | To be confirmed | To be confirmed | To be confirmed |
+| Firestore category filtering | Helps students filter food items by category using Firestore data. | To be confirmed | Firestore | To be confirmed |
+| User Authentication | Allows students to register and securely access their accounts. | `/login`, `/register` | Firebase Authentication | Not implemented yet |
+| Vendor Listing | Helps students discover available campus food vendors. | Homepage `/` | Static JSON (`/api/vendors.json`) | Static JSON available locally |
+| Menu Browsing | Allows students to explore food items, prices and availability. | `/vendor/:id` | Static JSON (`/api/vendors.json`) | Static JSON available locally |
+| Shopping Cart | Allows students to select and manage food items before checkout. | `/cart` | Browser-side state | Not implemented yet |
+| My Orders | Allows students to view their placed orders and pickup details. | `/orders` | Browser-side state | Not implemented yet |
+
+## Run it
+
+1. `git clone https://github.com/sshafiq05/s1-group-05.git`
+2. `cd s1-group-05`
+3. `npm install`
+4. Create `.env.local` with `VITE_FIREBASE_*` keys (shared privately, never on GitHub).
+5. `npm run dev`
+
+## Test accounts
+
+| Role | Email |
+|---|---|
+| Admin | TBD |
+| Vendor | TBD |
+| Student | TBD |
+
+Passwords will be shared privately.
+
+## Tech
+
+React + Vite · React Router · Context API · Firebase Authentication · Firebase Hosting (pending) · PWA (planned)
+
+## Releases
+
+- v1.0 (13 Dec): Every shop + every feature (screen, data, rule).
+- v1.1 (27 Dec): Installable PWA + every feature works offline.
+
+## AI use
+
+See AI_USAGE.md. Each member logs their own entries under their matric number.
