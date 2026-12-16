@@ -1,23 +1,35 @@
-# CampusEats: Week 5 starter (BICS 3301)
+# s1-group-05 · Section 1 · Group 05
+CampusEats for IIUM: one app, every member's shop.
+Live: [Add your group's live URL when available]
 
-The end-of-Week-5 CampusEats app: everything from Weeks 1–4 (custom hooks, cart context,
-routing) plus Firebase Authentication (register, log in with email or Google, log out,
-protected cart and orders pages). Use it if your own app is not ready for Week 6
-(Route B in "W05_Choose_Your_Route_v2" on iTa'LeeM).
+## Members
+| Matric | Role | Shop | Feature | Branch | Folder |
+|---|---|---|---|---|---|
+| 2418793 | Member | ZUL.CO Signature | To be decided | shop-2418793 | To be decided |
 
-## How to use it
-Follow Step 3 of the "Choose your route" guide. In short:
-1. Keep your own repo. Tag `react-done` (M1) and push it first.
-2. Replace your app files with these. Keep your own `.git`, `README.md`, `AI_USAGE.md`,
-   `REFLECTION.md` and `.env.local`.
-3. Put your own shop back into `public/api/vendors.json` and bring your personal feature across.
-4. No `.env.local` yet? Copy `.env.example` to `.env.local` and paste the six values from
-   your own Firebase project (pre-work Part 4). Turn on Email/Password and Google sign-in.
-5. `npm install`, then `npm run dev`. Register an account, log in, log out.
-6. Add "Base: switched to the Week 5 starter on <date>" to your README and commit
-   `Switch to Week 5 starter`.
+## Features
+| Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
+|---|---|---|---|---|
 
-## Marks
-- M1 and Weeks 1–4: your own work at your own tags. Unchanged.
-- Firebase marks count from Week 6, for everyone. The starter itself earns and loses no marks.
-- Students who did Lab 5 themselves (their own `week-5` tag with working login) get a bonus mark.
+## Run it
+1. git clone [your group repo URL]
+2. npm install
+3. Create .env.local with the VITE_FIREBASE_* keys (from the group chat, never on GitHub)
+4. npm run dev
+
+## Test accounts (for the demo; passwords shared privately)
+| Role | Email |
+|---|---|
+| Admin | To be added |
+| Vendor | To be added |
+| Student | To be added |
+
+## Tech
+React + Vite · React Router · Context API · Firebase Auth, Firestore, Hosting · vite-plugin-pwa (Workbox)
+
+## Releases
+- v1.0: Every shop + every feature
+- v1.1: Installable, every feature works offline
+
+## AI use
+See AI_USAGE.md (each member logs their own entries under their matric).
