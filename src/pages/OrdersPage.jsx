@@ -1,5 +1,9 @@
+// Feature: Ratings and Reviews
+// Owner: 2416723
+
 import { Link } from "react-router";
 import { useCart } from "../hooks/useCart.js";
+import RatingsForm from "../features/ratings-reviews/RatingsForm.jsx";
 
 function OrdersPage() {
   const { orders = [] } = useCart();
@@ -27,6 +31,12 @@ function OrdersPage() {
               </p>
 
               <p className="price">RM {Number(order.total || 0).toFixed(2)}</p>
+
+              <p>
+                Status: <strong>{order.status || "pending"}</strong>
+              </p>
+
+              {order.status === "picked up" && <RatingsForm order={order} />}
             </li>
           ))}
         </ul>

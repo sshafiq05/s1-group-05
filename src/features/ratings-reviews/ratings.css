@@ -1,0 +1,116 @@
+/* Feature: Ratings and Reviews */
+/* Owner: 2416723 */
+
+.ratings-form {
+  max-width: 500px;
+  padding: 24px;
+  margin: 20px auto;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  font-family: Arial, sans-serif;
+}
+
+.ratings-form h3 {
+  margin-bottom: 8px;
+  color: #222222;
+}
+
+.ratings-form p {
+  color: #666666;
+}
+
+.rating-stars {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 20px;
+}
+
+.star {
+  border: none;
+  background: transparent;
+  color: #cccccc;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+.star.active {
+  color: #f5a623;
+}
+
+.ratings-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.ratings-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  resize: vertical;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.character-count {
+  text-align: right;
+  font-size: 12px;
+}
+
+.submit-review {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  background: #222222;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.submit-review:disabled {
+  background: #aaaaaa;
+  cursor: not-allowed;
+}
+
+.reviews-list {
+  max-width: 500px;
+  margin: 24px auto;
+  font-family: Arial, sans-serif;
+}
+
+.reviews-list h3 {
+  color: #222222;
+  margin-bottom: 16px;
+}
+
+.review-card {
+  padding: 16px;
+  margin-bottom: 12px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.review-header span {
+  color: #f5a623;
+  font-weight: bold;
+}
+
+.review-card p {
+  color: #444444;
+  line-height: 1.5;
+}
+
+.review-card small {
+  color: #888888;
+}
