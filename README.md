@@ -41,9 +41,11 @@ Pending Firebase Hosting deployment.
 
 | Role | Email |
 |---|---|
-| Admin | TBD |
-| Vendor | TBD |
-| Student | TBD |
+| Admin | shafiqwan0493@gmail.com |
+| Vendor 1 | waizw4jdi@gmail.com |
+| Vendor 2 | faizulisyraf05@gmail.com |
+| Student 1 | fatehjazlan89@gmail.com |
+| Student 2 | wan255353@gmail.com |
 
 Passwords will be shared privately.
 
