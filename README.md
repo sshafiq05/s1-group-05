@@ -10,7 +10,7 @@ Pending Firebase Hosting deployment.
 
 | Matric  | Role       | Shop                 | Feature                      | Branch                | Folder                         |
 | ------- | ---------- | -------------------- | ---------------------------- | --------------------- | ------------------------------ |
-| 2410465 | Setup Lead | Kafe Shafiq          | Daily Special with Countdown | feature-daily-special | src/components                 |
+| 2410465 | Setup Lead | Kafe Shafiq          | Daily Special with Countdown | shop-2410465          | src/components                 |
 | 2411337 | Member     | Haziq Sedap          | Order notes per item         | shop-2411337          | src/features/order-notes       |
 | 2418793 | Member     | ZUL.CO Signature     | To be decided                | shop-2418793          | To be decided                  |
 | 2411391 | Member     | Kafe Mahallah Uthman | Firestore category filtering | shop-2411391          | src/features/category-filter/  |
