@@ -4,7 +4,39 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Feature: Ratings and Reviews · owner 2416723
+    // Check whether the current user is an admin
+    function isAdmin() {
+      return request.auth != null
+        && get(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        ).data.role == 'admin';
+    }
+
+    // User profiles
+    match /users/{userId} {
+      allow read: if request.auth != null
+        && request.auth.uid == userId;
+
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.role == 'user';
+
+      allow update, delete: if false;
+    }
+
+    // Vendor information
+    match /vendors/{vendorId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+
+      // Vendor menu subcollection
+      match /menu/{menuId} {
+        allow read: if true;
+        allow create, update, delete: if isAdmin();
+      }
+    }
+
+    // Ratings and Reviews
     match /reviews/{reviewId} {
       allow read: if request.auth != null;
 
