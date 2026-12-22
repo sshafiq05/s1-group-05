@@ -11,6 +11,14 @@ function ReviewsList({ reviews = [] }) {
     );
   }
 
+  function formatDate(timestamp) {
+    if (!timestamp) return "";
+
+    const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+
+    return date.toLocaleDateString();
+  }
+
   return (
     <div className="reviews-list">
       <h3>Customer Reviews ({reviews.length})</h3>
@@ -18,15 +26,16 @@ function ReviewsList({ reviews = [] }) {
       {reviews.map((item) => (
         <div className="review-card" key={item.id}>
           <div className="review-header">
-            <strong>{item.studentName || "Student"}</strong>
+            <strong>
+              {item.studentName || item.customerName || "Student"}
+            </strong>
+
             <span>{item.rating} / 5 ★</span>
           </div>
 
           <p>{item.review}</p>
 
-          {item.createdAt && (
-            <small>{new Date(item.createdAt).toLocaleDateString()}</small>
-          )}
+          {item.createdAt && <small>{formatDate(item.createdAt)}</small>}
         </div>
       ))}
     </div>

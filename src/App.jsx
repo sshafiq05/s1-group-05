@@ -1,16 +1,21 @@
 import { BrowserRouter, Routes, Route } from "react-router";
 import { AuthProvider } from "./context/AuthProvider.jsx";
 import { CartProvider } from "./context/CartProvider.jsx";
+
 import Layout from "./components/Layout.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
+
 import HomePage from "./pages/HomePage.jsx";
 import VendorPage from "./pages/VendorPage.jsx";
 import CartPage from "./pages/CartPage.jsx";
 import OrdersPage from "./pages/OrdersPage.jsx";
+import VendorOrdersPage from "./pages/VendorOrdersPage.jsx";
+
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import SeedPage from "./pages/SeedPage.jsx";
+
 function App() {
   return (
     <BrowserRouter>
@@ -19,15 +24,25 @@ function App() {
           <Routes>
             <Route element={<Layout />}>
               <Route index element={<HomePage />} />
+
               <Route path="vendor/:id" element={<VendorPage />} />
+
               <Route path="login" element={<LoginPage />} />
               <Route path="register" element={<RegisterPage />} />
+
               <Route path="seed" element={<SeedPage />} />
-              {/* Everything inside ProtectedRoute needs a signed-in user */}
-              <Route element={<ProtectedRoute />}>
+
+              {/* Customer routes */}
+              <Route element={<ProtectedRoute allowedRoles={["user"]} />}>
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
               </Route>
+
+              {/* Vendor routes */}
+              <Route element={<ProtectedRoute allowedRoles={["vendor"]} />}>
+                <Route path="vendor-orders" element={<VendorOrdersPage />} />
+              </Route>
+
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>

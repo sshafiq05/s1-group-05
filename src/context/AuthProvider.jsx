@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -10,6 +11,7 @@ import {
 } from "firebase/auth";
 
 import { doc, getDoc, setDoc } from "firebase/firestore";
+
 import { auth, db } from "../firebase.js";
 import { AuthContext } from "./auth-context.js";
 
@@ -22,22 +24,42 @@ export function AuthProvider({ children }) {
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       setUser(firebaseUser);
       setRole(null);
+      setLoading(true);
 
-      if (firebaseUser) {
-        try {
-          const userRef = doc(db, "users", firebaseUser.uid);
-          const userSnap = await getDoc(userRef);
-
-          if (userSnap.exists()) {
-            setRole(userSnap.data().role || "user");
-            console.log("Current user role:", userSnap.data().role);
-          }
-        } catch (error) {
-          console.error("Failed to load user role:", error);
-        }
+      if (!firebaseUser) {
+        setLoading(false);
+        return;
       }
 
-      setLoading(false);
+      try {
+        const userRef = doc(db, "users", firebaseUser.uid);
+        const userSnap = await getDoc(userRef);
+
+        if (!userSnap.exists()) {
+          // Create a default customer profile if missing
+          await setDoc(userRef, {
+            email: firebaseUser.email || "",
+            displayName: firebaseUser.displayName || "",
+            role: "user",
+          });
+
+          setRole("user");
+          console.log("New customer profile created.");
+        } else {
+          const userRole = userSnap.data().role;
+
+          if (["user", "vendor", "admin"].includes(userRole)) {
+            setRole(userRole);
+            console.log("Current user role:", userRole);
+          } else {
+            console.error("Invalid user role.");
+          }
+        }
+      } catch (error) {
+        console.error("Failed to load or create user profile:", error);
+      } finally {
+        setLoading(false);
+      }
     });
 
     return unsubscribe;
@@ -54,7 +76,9 @@ export function AuthProvider({ children }) {
       displayName: name,
     });
 
-    await setDoc(doc(db, "users", credential.user.uid), {
+    const userRef = doc(db, "users", credential.user.uid);
+
+    await setDoc(userRef, {
       email,
       displayName: name,
       role: "user",
@@ -74,6 +98,7 @@ export function AuthProvider({ children }) {
 
   function logout() {
     setRole(null);
+    setUser(null);
     return signOut(auth);
   }
 

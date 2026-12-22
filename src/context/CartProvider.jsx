@@ -1,20 +1,49 @@
+import { useEffect, useState } from "react";
 import { CartContext } from "./cart-context.js";
 import { useLocalStorage } from "../hooks/useLocalStorage.js";
+import { useAuth } from "../hooks/useAuth.js";
 
-// CartProvider owns the cart and the orders, and shares them with every component below it.
-// No more passing cart props through Header, pages and lists (prop drilling).
+import {
+  createOrder,
+  listenToCustomerOrders,
+} from "../services/ordersService.js";
+
 export function CartProvider({ children }) {
   const [cart, setCart] = useLocalStorage("campuseats-cart", []);
-  const [orders, setOrders] = useLocalStorage("campuseats-orders", []);
+  const [orders, setOrders] = useState([]);
+
+  const { user } = useAuth();
+
+  // Listen to orders belonging to the logged-in customer
+  useEffect(() => {
+    if (!user) {
+      setOrders([]);
+      return;
+    }
+
+    const unsubscribe = listenToCustomerOrders(
+      user.uid,
+      (customerOrders) => {
+        setOrders(customerOrders);
+      },
+      (error) => {
+        console.error("Failed to load customer orders:", error);
+      },
+    );
+
+    return unsubscribe;
+  }, [user]);
 
   function addToCart(item) {
     setCart((prev) => {
       const existing = prev.find((line) => line.item.id === item.id);
+
       if (existing) {
         return prev.map((line) =>
           line.item.id === item.id ? { ...line, qty: line.qty + 1 } : line,
         );
       }
+
       return [...prev, { item, qty: 1 }];
     });
   }
@@ -33,29 +62,25 @@ export function CartProvider({ children }) {
     setCart((prev) => prev.filter((line) => line.item.id !== itemId));
   }
 
-  function placeOrder(details) {
-    const vendorIds = [...new Set(cart.map((line) => line.item.vendorId))];
-
-    if (vendorIds.length !== 1) {
-      throw new Error("Please order from one vendor at a time.");
+  // Create order through ordersService
+  async function placeOrder(details) {
+    if (!user) {
+      throw new Error("Please log in before placing an order.");
     }
 
-    const order = {
-      id: `ord-${Date.now()}`,
-      createdAt: new Date().toISOString(),
-      ...details,
-      vendorId: vendorIds[0],
-      status: "pending",
-      lines: cart,
-      total: cart.reduce((sum, line) => sum + line.item.price * line.qty, 0),
-    };
+    const newOrder = await createOrder({
+      userId: user.uid,
+      details,
+      cart,
+    });
 
-    setOrders((prev) => [order, ...prev]);
     setCart([]);
-    return order;
+
+    return newOrder;
   }
 
   const count = cart.reduce((sum, line) => sum + line.qty, 0);
+
   const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0);
 
   const value = {
@@ -68,5 +93,6 @@ export function CartProvider({ children }) {
     removeFromCart,
     placeOrder,
   };
+
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

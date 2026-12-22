@@ -3,10 +3,12 @@
 
 import {
   collection,
-  addDoc,
+  doc,
+  getDoc,
   getDocs,
   query,
   where,
+  setDoc,
   serverTimestamp,
 } from "firebase/firestore";
 
@@ -14,6 +16,7 @@ import { db } from "../../firebase.js";
 
 const reviewsCollection = collection(db, "reviews");
 
+// Submit one review per order
 export async function submitReview({
   orderId,
   vendorId,
@@ -33,18 +36,42 @@ export async function submitReview({
     throw new Error("Review cannot be empty.");
   }
 
-  const existingReviewQuery = query(
-    reviewsCollection,
-    where("orderId", "==", orderId),
-  );
+  if (review.trim().length > 300) {
+    throw new Error("Review cannot exceed 300 characters.");
+  }
 
-  const existingReviews = await getDocs(existingReviewQuery);
+  // Check that the order exists and belongs to the customer
+  const orderRef = doc(db, "orders", orderId);
+  const orderSnap = await getDoc(orderRef);
 
-  if (!existingReviews.empty) {
+  if (!orderSnap.exists()) {
+    throw new Error("Order not found.");
+  }
+
+  const order = orderSnap.data();
+
+  if (order.userId !== userId) {
+    throw new Error("You cannot review another customer's order.");
+  }
+
+  if (order.vendorId !== vendorId) {
+    throw new Error("Invalid vendor information.");
+  }
+
+  if (order.status !== "picked up") {
+    throw new Error("You can only review picked up orders.");
+  }
+
+  // Use orderId as review document ID
+  const reviewRef = doc(db, "reviews", orderId);
+
+  const existingReview = await getDoc(reviewRef);
+
+  if (existingReview.exists()) {
     throw new Error("This order has already been reviewed.");
   }
 
-  return addDoc(reviewsCollection, {
+  await setDoc(reviewRef, {
     orderId,
     vendorId,
     userId,
@@ -52,8 +79,11 @@ export async function submitReview({
     review: review.trim(),
     createdAt: serverTimestamp(),
   });
+
+  return reviewRef;
 }
 
+// Get reviews belonging to one vendor
 export async function getVendorReviews(vendorId) {
   const reviewsQuery = query(
     reviewsCollection,

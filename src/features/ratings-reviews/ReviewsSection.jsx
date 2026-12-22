@@ -11,20 +11,41 @@ function ReviewsSection({ vendorId }) {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    let active = true;
+
     async function loadReviews() {
       try {
         setLoading(true);
-        const data = await getVendorReviews(vendorId);
-        setReviews(data);
         setError("");
+
+        const data = await getVendorReviews(vendorId);
+
+        if (active) {
+          setReviews(data);
+        }
       } catch (err) {
-        setError("Unable to load reviews.");
+        console.error("Failed to load reviews:", err);
+
+        if (active) {
+          setError("Unable to load reviews.");
+        }
       } finally {
-        setLoading(false);
+        if (active) {
+          setLoading(false);
+        }
       }
     }
 
-    loadReviews();
+    if (vendorId) {
+      loadReviews();
+    } else {
+      setReviews([]);
+      setLoading(false);
+    }
+
+    return () => {
+      active = false;
+    };
   }, [vendorId]);
 
   if (loading) return <p>Loading reviews...</p>;
