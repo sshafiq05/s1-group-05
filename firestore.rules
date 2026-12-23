@@ -4,17 +4,142 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Feature: Ratings and Reviews · owner 2416723
-    match /reviews/{reviewId} {
-      allow read: if request.auth != null;
+    // Check admin role
+    function isAdmin() {
+      return request.auth != null
+        && exists(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        )
+        && get(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        ).data.role == 'admin';
+    }
+
+    // Check vendor ownership
+    function isVendorOwner(vendorId) {
+      return request.auth != null
+        && exists(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        )
+        && get(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        ).data.role == 'vendor'
+        && exists(
+          /databases/$(database)/documents/vendors/$(vendorId)
+        )
+        && get(
+          /databases/$(database)/documents/vendors/$(vendorId)
+        ).data.ownerUid == request.auth.uid;
+    }
+
+    // USERS
+    match /users/{userId} {
+      allow read: if request.auth != null
+        && request.auth.uid == userId;
 
       allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.role == 'user';
+
+      allow update, delete: if false;
+    }
+
+    // VENDORS
+    match /vendors/{vendorId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+
+      // VENDOR MENU
+      match /menu/{menuId} {
+        allow read: if true;
+        allow create, update, delete: if isAdmin();
+      }
+    }
+
+    // ORDERS
+    match /orders/{orderId} {
+
+      // Customer creates order
+      allow create: if request.auth != null
         && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.vendorId is string
+        && request.resource.data.customerName is string
+        && request.resource.data.customerName.size() >= 3
+        && request.resource.data.mahallah is string
+        && request.resource.data.pickupTime is string
+        && request.resource.data.total is number
+        && request.resource.data.total >= 0
+        && request.resource.data.lines is list
+        && request.resource.data.lines.size() > 0
+        && request.resource.data.createdAt is timestamp
+        && exists(
+          /databases/$(database)/documents/vendors/$(request.resource.data.vendorId)
+        );
+
+      // Customer and vendor owner read orders
+      allow read: if request.auth != null
+        && (
+          resource.data.userId == request.auth.uid
+          || isVendorOwner(resource.data.vendorId)
+        );
+
+      // Vendor owner updates order status
+      allow update: if isVendorOwner(resource.data.vendorId)
+        && request.resource.data.diff(resource.data)
+          .affectedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.updatedAt is timestamp
+        && (
+          (
+            resource.data.status == 'pending'
+            && request.resource.data.status == 'preparing'
+          )
+          ||
+          (
+            resource.data.status == 'preparing'
+            && request.resource.data.status == 'ready'
+          )
+          ||
+          (
+            resource.data.status == 'ready'
+            && request.resource.data.status == 'picked up'
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    // REVIEWS
+    match /reviews/{reviewId} {
+
+      // Authenticated users can read reviews
+      allow read: if request.auth != null;
+
+      // Customer submits one review per completed order
+      allow create: if request.auth != null
+        && reviewId == request.resource.data.orderId
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.orderId is string
+        && request.resource.data.vendorId is string
         && request.resource.data.rating is int
         && request.resource.data.rating >= 1
         && request.resource.data.rating <= 5
         && request.resource.data.review is string
-        && request.resource.data.review.size() > 0;
+        && request.resource.data.review.size() > 0
+        && request.resource.data.review.size() <= 300
+        && request.resource.data.createdAt is timestamp
+        && exists(
+          /databases/$(database)/documents/orders/$(request.resource.data.orderId)
+        )
+        && get(
+          /databases/$(database)/documents/orders/$(request.resource.data.orderId)
+        ).data.userId == request.auth.uid
+        && get(
+          /databases/$(database)/documents/orders/$(request.resource.data.orderId)
+        ).data.status == 'picked up'
+        && get(
+          /databases/$(database)/documents/orders/$(request.resource.data.orderId)
+        ).data.vendorId == request.resource.data.vendorId;
 
       allow update, delete: if false;
     }
